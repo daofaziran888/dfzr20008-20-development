@@ -16,7 +16,12 @@ class Store:
         }
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        """对外可见的业务模块只认种子数据里的 18 个模块。
+
+        院外报告收件会用内部表（批次、回执、结果明细）暂存过程数据，
+        这些表不能被算成新的业务模块，也不进入运营概览。
+        """
+        return sorted(SEED_ROWS)
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])
